@@ -1,0 +1,372 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     13678,        362]
+NotebookOptionsPosition[     12555,        336]
+NotebookOutlinePosition[     12995,        353]
+CellTagsIndexPosition[     12952,        350]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"Descendant", " ", "three"}], "-", 
+      RowBox[{"point", " ", 
+       RowBox[{"(", "holomorphic", ")"}], " ", "for", " ", 
+       TemplateBox[<|"boxes" -> FormBox[
+           RowBox[{"\[LeftAngleBracket]", 
+             RowBox[{
+               SubscriptBox[
+                StyleBox["L", "TI"], 
+                RowBox[{"-", 
+                  StyleBox["a", "TI"]}]], 
+               SubscriptBox[
+                StyleBox["O", "TI"], 
+                StyleBox["l", "TI"]], "|", 
+               SubscriptBox[
+                StyleBox["O", "TI"], 
+                StyleBox["k", "TI"]], 
+               RowBox[{"(", "1", ")"}], "|", 
+               SubscriptBox[
+                StyleBox["L", "TI"], 
+                RowBox[{"-", 
+                  StyleBox["b", "TI"]}]], 
+               SubscriptBox[
+                StyleBox["O", "TI"], 
+                StyleBox["m", "TI"]]}], "\[RightAngleBracket]"}], 
+           TraditionalForm], "errors" -> {}, "input" -> 
+         "\\langle L_ {-{a}} O_l | O_k (1) | L_ {-{b}} O_m \\rangle", "state" -> 
+         "Boxes"|>,
+        "TeXAssistantTemplate"], "\[IndentingNewLine]", 
+       RowBox[{"Inputs", ":", "\[IndentingNewLine]", "aList"}]}]}], "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"a1", ",", "a2", ",", "..."}], "}"}], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"bra", " ", "partition"}], ",", 
+         RowBox[{"positive", " ", "integers"}]}], ")"}], " ", 
+       "\[IndentingNewLine]", " ", "bList"}], "=", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"b1", ",", "b2", ",", "..."}], "}"}], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"ket", " ", "partition"}], ",", 
+         RowBox[{"positive", " ", "integers"}]}], ")"}], 
+       "\[IndentingNewLine]", " ", "hL"}]}]}], ",", "hK", ",", 
+    RowBox[{"hM", "=", 
+     RowBox[{
+      RowBox[{"holomorphic", " ", "weights", " ", "of", " ", 
+       TemplateBox[<|"boxes" -> FormBox[
+           RowBox[{
+             SubscriptBox[
+              StyleBox["O", "TI"], 
+              StyleBox["l", "TI"]], ",", 
+             SubscriptBox[
+              StyleBox["O", "TI"], 
+              StyleBox["k", "TI"]], ",", 
+             SubscriptBox[
+              StyleBox["O", "TI"], 
+              StyleBox["m", "TI"]]}], TraditionalForm], "errors" -> {}, 
+         "input" -> "O_l, O_k, O_m", "state" -> "Boxes"|>,
+        "TeXAssistantTemplate"], "\[IndentingNewLine]", "  ", "Cval"}], "=", 
+      RowBox[{"structure", " ", "constant", " ", 
+       TemplateBox[<|"boxes" -> FormBox[
+           SubscriptBox[
+            StyleBox["C", "TI"], 
+            RowBox[{
+              StyleBox["l", "TI"], 
+              StyleBox["k", "TI"], 
+              StyleBox["m", "TI"]}]], TraditionalForm], "errors" -> {}, 
+         "input" -> "C_ {lkm}", "state" -> "Boxes"|>,
+        "TeXAssistantTemplate"], 
+       RowBox[{"(", 
+        RowBox[{"default", " ", "1"}], ")"}], "\[IndentingNewLine]", " ", 
+       RowBox[{"Output", ":", 
+        RowBox[{
+        "symbolic", " ", "expression", " ", "in", " ", "terms", " ", "of", 
+         " ", "hL"}]}]}]}]}], ",", "hK", ",", 
+    RowBox[{"hM", " ", "and", " ", "Cval"}]}], "\[IndentingNewLine]", "*)"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"ClearAll", "[", "DescendantThreePointHol", "]"}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"DescendantThreePointHol", "[", 
+      RowBox[{
+      "aList_List", ",", "bList_List", ",", "hL_", ",", "hK_", ",", "hM_", 
+       ",", 
+       RowBox[{"Cval_", ":", "1"}]}], "]"}], ":=", 
+     RowBox[{"Module", "[", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "z2", ",", "z3", ",", "A", ",", "G", ",", "applyB", ",", "applyK", 
+         ",", "expr"}], "}"}], ",", "\[IndentingNewLine]", 
+       "\[IndentingNewLine]", 
+       RowBox[{"(*", 
+        RowBox[{"Exponent", " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"only", " ", "z2"}], "-", 
+            RowBox[{
+            "z3", " ", "dependence", " ", "survives", " ", "after", " ", 
+             "sending", " ", "z1"}]}], "->", "\[Infinity]"}], ")"}]}], "*)"}],
+        "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"A", "=", 
+         RowBox[{"hK", "+", "hM", "-", "hL"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{
+         RowBox[{"G", "[", 
+          RowBox[{"z2_", ",", "z3_"}], "]"}], ":=", 
+         RowBox[{"Cval", "*", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"z2", "-", "z3"}], ")"}], "^", "A"}]}]}], ";", 
+        "\[IndentingNewLine]", "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{"Bra", " ", 
+          RowBox[{"operator", ":", 
+           RowBox[{
+            TemplateBox[<|"boxes" -> FormBox[
+                SubscriptBox[
+                 StyleBox["L", "TI"], 
+                 StyleBox["a", "TI"]], TraditionalForm], "errors" -> {}, 
+              "input" -> "L_a", "state" -> "Boxes"|>,
+             "TeXAssistantTemplate"], " ", "at", " ", "infinity"}]}]}], 
+         "*)"}], "\[IndentingNewLine]", 
+        RowBox[{
+         RowBox[{"applyB", "[", 
+          RowBox[{"expr_", ",", 
+           RowBox[{"a_Integer", "?", "Positive"}]}], "]"}], ":=", 
+         RowBox[{"Simplify", "[", 
+          RowBox[{"-", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"D", "[", 
+              RowBox[{"expr", ",", "z2"}], "]"}], "+", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"a", "+", "1"}], ")"}], " ", "hK", " ", "expr"}]}], 
+            ")"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+        "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{"Ket", " ", 
+          RowBox[{"operator", ":", 
+           RowBox[{
+            TemplateBox[<|"boxes" -> FormBox[
+                SubscriptBox[
+                 StyleBox["L", "TI"], 
+                 RowBox[{"-", 
+                   StyleBox["b", "TI"]}]], TraditionalForm], "errors" -> {}, 
+              "input" -> "L_ {-b}", "state" -> "Boxes"|>,
+             "TeXAssistantTemplate"], " ", "at", " ", "zero"}]}]}], "*)"}], 
+        "\[IndentingNewLine]", 
+        RowBox[{
+         RowBox[{"applyK", "[", 
+          RowBox[{"expr_", ",", 
+           RowBox[{"b_Integer", "?", "Positive"}]}], "]"}], ":=", 
+         RowBox[{"Simplify", "[", "\[IndentingNewLine]", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"b", "==", "1"}], ",", 
+            RowBox[{"D", "[", 
+             RowBox[{"expr", ",", "z3"}], "]"}], ",", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"b", "-", "1"}], ")"}], " ", "hK", " ", "expr"}], "-", 
+             RowBox[{"D", "[", 
+              RowBox[{"expr", ",", "z2"}], "]"}]}]}], "]"}], 
+          "\[IndentingNewLine]", "]"}]}], ";", "\[IndentingNewLine]", 
+        "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{"Apply", " ", "in", " ", "the", " ", "given", " ", "order"}],
+          "*)"}], "\[IndentingNewLine]", 
+        RowBox[{"expr", "=", 
+         RowBox[{"Fold", "[", 
+          RowBox[{"applyB", ",", 
+           RowBox[{"G", "[", 
+            RowBox[{"z2", ",", "z3"}], "]"}], ",", "aList"}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{"expr", "=", 
+         RowBox[{"Fold", "[", 
+          RowBox[{"applyK", ",", "expr", ",", "bList"}], "]"}]}], ";", 
+        "\[IndentingNewLine]", "\[IndentingNewLine]", 
+        RowBox[{"(*", 
+         RowBox[{
+          RowBox[{"Evaluate", " ", "at", " ", 
+           RowBox[{"(", 
+            RowBox[{"z2", ",", "z3"}], ")"}]}], "=", 
+          RowBox[{"(", 
+           RowBox[{"1", ",", "0"}], ")"}]}], "*)"}], "\[IndentingNewLine]", 
+        RowBox[{"Simplify", "[", 
+         RowBox[{"expr", "/.", " ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"z2", "->", "1"}], ",", 
+            RowBox[{"z3", "->", "0"}]}], "}"}]}], "]"}]}]}], 
+      "\[IndentingNewLine]", "]"}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"Convenience", ":", 
+     RowBox[{
+     "pretty", " ", "wrapper", " ", "that", " ", "also", " ", "shows", " ", 
+      "A", " ", "and", " ", "returns", " ", "a", " ", "rule", " ", "list"}]}],
+     "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"ClearAll", "[", "DescendantThreePointHolReport", "]"}], ";"}], 
+   "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"DescendantThreePointHolReport", "[", 
+      RowBox[{
+      "a_List", ",", "b_List", ",", "hL_", ",", "hK_", ",", "hM_", ",", 
+       RowBox[{"Cval_", ":", "1"}]}], "]"}], ":=", 
+     RowBox[{"Module", "[", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"val", ",", "A"}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"A", "=", 
+         RowBox[{"hK", "+", "hM", "-", "hL"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"val", "=", 
+         RowBox[{"DescendantThreePointHol", "[", 
+          RowBox[{
+          "a", ",", "b", ",", "hL", ",", "hK", ",", "hM", ",", "Cval"}], 
+          "]"}]}], ";", "\[IndentingNewLine]", 
+        RowBox[{"<|", 
+         RowBox[{
+          RowBox[{"\"\<A -> hK+hM-hL\>\"", "->", "A"}], ",", 
+          RowBox[{"\"\<Value\>\"", "->", "val"}]}], "|>"}]}]}], 
+      "\[IndentingNewLine]", "]"}]}], ";"}], "\n"}]}]], "Input",
+ CellChangeTimes->{{3.9666049608216248`*^9, 3.966605139442218*^9}, {
+   3.9666051900621915`*^9, 3.96660525188978*^9}, {3.966605284402465*^9, 
+   3.9666053039721093`*^9}, {3.966605339648943*^9, 3.966605365300004*^9}, 
+   3.9666085509285736`*^9, {3.9666086044575777`*^9, 
+   3.9666086502663393`*^9}},ExpressionUUID->"a0f410ea-dd33-41e9-b593-\
+3888c208000d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"DescendantThreePointHol", "[", 
+   RowBox[{
+    RowBox[{"{", "}"}], ",", 
+    RowBox[{"{", "}"}], ",", "hL", ",", "hK", ",", "hM", ",", "C"}], "]"}], 
+  "\n"}]], "Input",
+ CellChangeTimes->{{3.966605895401557*^9, 3.966605895401557*^9}},
+ CellLabel->"In[5]:=",ExpressionUUID->"2d78dbe8-d0bc-4f5a-91e7-9d6544ca4ade"],
+
+Cell[BoxData["C"], "Output",
+ CellChangeTimes->{3.966605899661169*^9},
+ CellLabel->"Out[5]=",ExpressionUUID->"88b8f8ea-6637-41ce-b0b3-1ae97314c587"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"DescendantThreePointHol", "[", 
+  RowBox[{
+   RowBox[{"{", "}"}], ",", 
+   RowBox[{"{", "1", "}"}], ",", "hL", ",", "hK", ",", "hM", ",", "C"}], 
+  "]"}], "\n", 
+ RowBox[{"DescendantThreePointHol", "[", 
+  RowBox[{
+   RowBox[{"{", "}"}], ",", 
+   RowBox[{"{", "2", "}"}], ",", "hL", ",", "hK", ",", "hM", ",", "C"}], 
+  "]"}], "\n", 
+ RowBox[{"DescendantThreePointHol", "[", 
+  RowBox[{
+   RowBox[{"{", "1", "}"}], ",", 
+   RowBox[{"{", "}"}], ",", "hL", ",", "hK", ",", "hM", ",", "C"}], 
+  "]"}], "\n"}], "Input",
+ CellChangeTimes->{{3.966605916612335*^9, 3.9666059166133356`*^9}},
+ CellLabel->"In[6]:=",ExpressionUUID->"98b643d6-bcca-4e88-9798-029c9be4747a"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", "C"}], " ", 
+  RowBox[{"(", 
+   RowBox[{"hK", "-", "hL", "+", "hM"}], ")"}]}]], "Output",
+ CellChangeTimes->{3.966605917803751*^9},
+ CellLabel->"Out[6]=",ExpressionUUID->"327f0f9f-39aa-4ea8-9422-eaf4665bf5a1"],
+
+Cell[BoxData[
+ RowBox[{"C", " ", 
+  RowBox[{"(", 
+   RowBox[{"hL", "-", "hM"}], ")"}]}]], "Output",
+ CellChangeTimes->{3.966605917824762*^9},
+ CellLabel->"Out[7]=",ExpressionUUID->"8b099bd8-f279-480b-a630-c4aba0d8faf1"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", "C"}], " ", 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{"3", " ", "hK"}], "-", "hL", "+", "hM"}], ")"}]}]], "Output",
+ CellChangeTimes->{3.9666059178426437`*^9},
+ CellLabel->"Out[8]=",ExpressionUUID->"39494142-1480-41f9-8eac-dac19227b955"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{
+  3.966608540796527*^9, {3.9666086654546404`*^9, 
+   3.966608669650418*^9}},ExpressionUUID->"5a983ff9-2e27-453e-acdf-\
+a61d9491efda"]
+},
+WindowSize->{1152., 579.6},
+WindowMargins->{{
+  Automatic, -5.399999999999864}, {-5.399999999999977, Automatic}},
+FrontEndVersion->"13.2 for Microsoft Windows (64-bit) (January 30, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"6b75d5ab-a9b4-477a-a902-819032da35e7"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 9799, 245, 820, "Input",ExpressionUUID->"a0f410ea-dd33-41e9-b593-3888c208000d"],
+Cell[CellGroupData[{
+Cell[10382, 269, 349, 8, 48, "Input",ExpressionUUID->"2d78dbe8-d0bc-4f5a-91e7-9d6544ca4ade"],
+Cell[10734, 279, 148, 2, 32, "Output",ExpressionUUID->"88b8f8ea-6637-41ce-b0b3-1ae97314c587"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[10919, 286, 686, 17, 86, "Input",ExpressionUUID->"98b643d6-bcca-4e88-9798-029c9be4747a"],
+Cell[11608, 305, 248, 6, 32, "Output",ExpressionUUID->"327f0f9f-39aa-4ea8-9422-eaf4665bf5a1"],
+Cell[11859, 313, 219, 5, 32, "Output",ExpressionUUID->"8b099bd8-f279-480b-a630-c4aba0d8faf1"],
+Cell[12081, 320, 275, 7, 32, "Output",ExpressionUUID->"39494142-1480-41f9-8eac-dac19227b955"]
+}, Open  ]],
+Cell[12371, 330, 180, 4, 28, "Input",ExpressionUUID->"5a983ff9-2e27-453e-acdf-a61d9491efda"]
+}
+]
+*)
+
+(* End of internal cache information *)
+
